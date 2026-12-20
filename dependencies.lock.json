@@ -1,0 +1,14 @@
+{
+  "target": "cardputer_adv",
+  "chip": "esp32s3",
+  "flash_mb": 8,
+  "idf": {"tag":"v6.1.1","commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63"},
+  "nomodem": "c47d28d62d4e1b0a96826e987c8fd857d81acecb",
+  "m5cardputer_reference_only": "3723771759bd9f329b12aa5a889cba6d36917683",
+  "nomodem_vendored": {
+    "esp-dsp":"3c8ac0fdfec83740b783e200862c8d0c056de0ad",
+    "esp-sdr":"1fe55351036337359bcac1ccca6db04c32fde4f8",
+    "onomondo-uicc":"74886dcd73e3b0a3a5431cf1def06006e854de1c",
+    "srsran":"cc8f48a78464c4f1ac70201073279296caa827fd"
+  }
+}

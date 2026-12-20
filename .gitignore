@@ -1,0 +1,17 @@
+build/
+out/
+__pycache__/
+*.pyc
+.sdkconfig
+sdkconfig
+sdkconfig.old
+managed_components/
+private/
+.env*
+*.bin
+*.elf
+*.pem
+*.key
+*.map
+.venv/
+.DS_Store
