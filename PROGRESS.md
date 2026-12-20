@@ -7,7 +7,7 @@
 | M0 | Pin upstream and build unmodified RX reference | Build PASS | [Reference evidence](#receive-only-reference-build) below. Physical reception remains under M3. |
 | M1 | Board and UI | SIM image built | Physical keys, panel, latency, full scene parity |
 | M2a | Schema and independent analysis | Host PASS | Original HTML export and macOS still untested |
-| M2b | Local HTTP test | Pi loopback PASS | Adv build and manual join, physical phone, QR, WebSocket, stop and secret rotation |
+| M2b | Local HTTP test | Pi loopback PASS | Manual join, physical phone, QR, WebSocket, stop and secret rotation |
 | M2c | SD recorder | Host prototype | Durability, media faults, safe eject, replay parity |
 | M3 | RX adapter and A/B | SIM only | Continuity, gaps, two valid windows, real bench comparison |
 | M4 | Lab supervisor and paired study | Model PASS | Independent reference and measured physical cutoff |
@@ -87,3 +87,5 @@ The [second target](platforms/rpi) is a native Linux application. On the Raspber
 * PASS on the Pi. `make -j2 test` ran the C/C++ suites, 14 analysis tests, six Pi tests and three web tests. Eight 240 × 135 frames matched the host reference byte for byte. The first stale-screen comparison exposed a different digit size. Matching the same L-key state resolved it. The interactive test used a pseudo-terminal and verified keyboard input, live clock, cancellation and terminal restoration.
 * PASS on loopback. Node executed the actual page script with simulated DOM elements against a temporary HTTP listener on 127.0.0.1. The browser-side logic received 18/18 matching replies, 18 × (32 + 16) = 864 application bytes. Stop cancelled the next run. The local source ZIP matched the page. This is a different test from the deliberately lossy 18/16/832 SIM fixture.
 * UNTESTED on another phone, Wi-Fi LAN, Ethernet LAN and a physical Cardputer. No network switch, flashing, live LTE, USB relay or public release. [Design, user steps and hardware acceptance](docs/decisions/004-web.md).
+
+The initial Web UI cross-build linked at 1,043,616 bytes, leaving just 4,960 bytes in the original 1 MiB app slot. The next build uses the SDK's larger single-app layout. The browser preview could not connect through its proxy to the Pi's loopback address. Browser rendering and physical phone tests remain open. The test listener was closed and no LAN port was opened.

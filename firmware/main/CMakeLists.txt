@@ -4,6 +4,7 @@ idf_component_register(SRCS "main.cpp" "web.c" INCLUDE_DIRS "../.."
                   esp_timer esp_system esp_hw_support bootloader_support nvs_flash)
 set(root "${CMAKE_CURRENT_LIST_DIR}/../..")
 set(archive "${CMAKE_CURRENT_BINARY_DIR}/source.zip")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${root}/web/sources.txt")
 file(STRINGS "${root}/web/sources.txt" inputs)
 list(TRANSFORM inputs PREPEND "${root}/")
 add_custom_command(OUTPUT "${archive}" COMMAND "${PYTHON}" "${root}/web/source.py" "${archive}"

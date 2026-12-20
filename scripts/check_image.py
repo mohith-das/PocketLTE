@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Check a locally built SIM image. Never connect to a device."""
+"""Check a locally built development image. Never connect to a device."""
 import hashlib
 import json
 import os
@@ -39,7 +39,7 @@ require(partition_data == table.to_binary(), "Partition table digest or padding 
 table.verify()
 apps = [part for part in table if part.type == 0]
 require(len(apps) == 1 and apps[0].subtype == 0 and apps[0].offset == 0x10000
-        and apps[0].size == 0x100000, "Expected one 1 MiB factory slot")
+        and apps[0].size == 1500 * 1024, "Expected one 1500 KiB factory slot")
 require(all(p.offset + p.size <= 8 * 1024 * 1024 for p in table), "Partition exceeds flash")
 for (offset, name), limit in zip(files.items(), (0x8000, 0x1000, apps[0].size)):
     require((build / name).is_file(), f"Missing build output {name}")
