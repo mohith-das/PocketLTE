@@ -50,7 +50,7 @@ struct Strip {
     void draw(const Controller &u) {
         static constexpr const char *titles[]={"POCKETLTE OS","CLIENT","HOST","STUDIES","TOOLS",
             "RX METER","COMPARE A/B","LAB CLIENT","WI-FI TEST","EXTERNAL LTE","TX/RX STUDY",
-            "PHONE LOG","ADV CHECK","CARD","ABOUT"};
+            "PHONE LOG","ADV CHECK","CARD","ABOUT","WEB UI"};
         char buf[48];
         rect(0,0,240,135,ink); rect(0,0,240,18,slate); rect(0,116,240,19,slate);
         text(7,5,u.page==Page::Replay?"REPLAY":"SIM",1,amber);
@@ -141,6 +141,12 @@ struct Strip {
             rect(8,91,220,8,slate); rect(8,91,11*u.pairs.counted,8,mint);
             actions(u.pairs.closed?"ENTER REPEAT":"H HELP","DEL STOP");
             break;
+        case Page::Web:
+            text(8,26,"START WI-FI?",2,mint);
+            text(8,54,"ONE PHONE   10 MIN LIMIT");
+            text(8,74,"LTE OFF   NO RECORDING");
+            text(8,94,"DEL STOPS AND REBOOTS",1,amber);
+            actions("ENTER START","DEL CANCEL"); break;
         case Page::Check:
             text(8,27,u.keyboard?"KEYBOARD OK":"KEYBOARD UNKNOWN",2);
             text(8,55,u.imu?"IMU IDENTIFIED":"IMU UNKNOWN");

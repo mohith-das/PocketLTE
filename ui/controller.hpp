@@ -5,16 +5,16 @@
 
 namespace pocket {
 enum class Page { Home, Client, Host, Studies, Tools, Meter, Compare, Lab, Phone,
-                  External, Study, Replay, Check, Card, About };
+                  External, Study, Replay, Check, Card, About, Web };
 struct Item { const char *title; Page next; };
 inline constexpr Item menus[][4] = {
     {{"CLIENT",Page::Client},{"HOST",Page::Host},{"STUDIES",Page::Studies},{"TOOLS",Page::Tools}},
     {{"RX METER",Page::Meter},{"COMPARE A/B",Page::Compare},{"LAB CLIENT",Page::Lab},{"STATUS",Page::About}},
-    {{"LOCAL WI-FI",Page::Phone},{"PRIVATE LTE",Page::External},{},{}},
+    {{"WEB UI",Page::Web},{"PHONE DEMO",Page::Phone},{"PRIVATE LTE",Page::External},{}},
     {{"TX/RX STUDY",Page::Study},{"COMPARE A/B",Page::Compare},{"REPLAY PHONE",Page::Replay},{}},
     {{"ADV CHECK",Page::Check},{"CARD STATUS",Page::Card},{"ABOUT",Page::About},{}}
 };
-inline constexpr int lengths[] = {4,4,2,3,3};
+inline constexpr int lengths[] = {4,4,3,3,3};
 inline constexpr int rtt[] = {16,23,14,21,12,19,10,-1,24,15,22,13,20,11,18,-1,16,23};
 struct Phone {
     unsigned sent=0, replies=0;

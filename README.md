@@ -4,7 +4,16 @@
 
 An open-source handheld LTE research platform for the M5Stack Cardputer-Adv, featuring software-defined radio experiments, signal analysis, reproducible studies, and microSD data logging.
 
-**PocketLTE OS** targets only the **K132-Adv**. Development source under [AGPL-3.0-or-later](LICENSE). No installable release yet. The features above describe the target. [Progress and evidence](PROGRESS.md) distinguish host software from physical validation.
+**PocketLTE OS** firmware targets the **K132-Adv**. The same repository also builds a **Raspberry Pi Linux app**. Development source under [AGPL-3.0-or-later](LICENSE). No installable release yet. The features above describe the target. [Progress and evidence](PROGRESS.md) distinguish host software from physical validation.
+
+## Choose a build
+
+| Target | Build from the repository root | Run |
+|---|---|---|
+| [Raspberry Pi Linux](platforms/rpi) | `make pi` | `./build/pocketlte-pi` for SIM or `make pi-web` for local HTTP |
+| [Cardputer-Adv K132-Adv](boards/cardputer_adv) | `make cardputer` with pinned ESP-IDF activated | Development firmware, hardware validation pending |
+
+**Web UI** · On the Pi, select an existing private LAN with `make pi-web INTERFACE=wlan0` or `make pi-web INTERFACE=eth0`. The default is loopback. On the Cardputer choose **Host → Web UI → Enter**, join **POCKETLTE** with the displayed password, then open http://192.168.4.1/. Del ends the session and reboots. This is an offline local HTTP timing test. LTE stays off. See [mode boundaries and hardware checks](docs/decisions/004-web.md).
 
 ## First experiment
 
@@ -31,7 +40,7 @@ Run `make test` with Python 3.13, C11 and C++17. The test drives the firmware co
 ![Twelve simulated screens including stale data, two positions, replies, replay and unavailable lab](docs/preview.png)
 
 * **Client → RX meter** shows synthetic readings only. Space freezes the view, L changes size, C opens A/B. Enter begins A, then begins B after the move. Each window excludes two settling seconds.
-* **Host → Local Wi-Fi** opens a simulation. Enter starts the fixture, then toggles the last five exchanges. No network starts and no phone connects.
+* **Host → Phone Demo** opens a simulation. Enter starts the fixture, then toggles the last five exchanges. No network starts and no phone connects.
 * **Studies** offers synthetic paired trials and a compiled-in replay of the SIM phone series. No external file can issue commands.
 * **Tools → Adv check** shows keyboard and IMU identification status from the board interface. Battery and motion stay unknown. The application keeps data in RAM. R and E report storage unavailable.
 
@@ -46,4 +55,4 @@ idf.py -C firmware -DIDF_TARGET=esp32s3 build
 idf.py -C firmware size
 ```
 
-This development target combines the native display, input task and SIM controller. It does not start Wi-Fi, mount storage or link the NoModem receiver. The separate unmodified scanner benchmark remains outside the PocketLTE application.
+This development target combines the native display, input task, SIM controller and an explicitly started Wi-Fi web mode. It does not mount storage or link the NoModem receiver. The separate unmodified scanner benchmark remains outside the PocketLTE application.

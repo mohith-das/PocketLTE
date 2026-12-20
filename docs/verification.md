@@ -8,6 +8,8 @@ Use PASS for a met criterion, FAIL for a contradiction, UNTESTED for no run and 
 | Unmodified upstream | ESP32-S3 link, ELF size, explicit no_tx.cmake and rejected marker. | [Build PASS](../PROGRESS.md#receive-only-reference-build) |
 | Synthetic detector | Seed 7 host fixture, 30/30 correct and 0/10 noise false positives. | [SIM PASS](../PROGRESS.md) |
 | Physical reception | Compare a permitted passive bench observation with an independent reference on the exact Adv revision. | UNTESTED |
+| Pi Linux | Native build, pseudo-terminal, shared frames, JSONL parity, HTTP echo and cancellation on loopback | [PASS](../PROGRESS.md) |
+| Pi LAN | Phone on an existing trusted Wi-Fi or Ethernet subnet, verify local source access and unchanged default route | UNTESTED |
 | K132-Adv UI | 56 keys, FIFO overflow, stuck interrupt, timeout, G0 recovery, native display contrast, p95 key latency below 150 ms. Test sensor on/off. | UNTESTED |
 | K132-Adv storage | FAT32 absent, full, removed, read-only, delay, short write, power loss, fresh card, verified unmount. No automatic format or overwrite. | UNTESTED |
 | K132-Adv phone | Record model and iOS. QR and manual join, no cellular, source retrieval, one participant, deadlines, disconnect and credential rotation. | UNTESTED |

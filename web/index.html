@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>PocketLTE · Local test</title>
+<style>
+:root{color-scheme:dark;--mint:#64f3bd;--line:#28434b;--muted:#adc2c6}
+*{box-sizing:border-box}body{background:#07141c;color:#f4f7f0;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:700px;margin:auto;padding:20px clamp(16px,5vw,36px)}
+header,footer,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:12px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:5px;align-items:center;font-size:22px;letter-spacing:-1px}
+i{display:block;width:5px;height:10px;background:var(--mint);transform:skew(-12deg)}
+i+i{height:18px}i+i+i{height:26px;margin-right:7px}
+a{color:var(--mint);text-underline-offset:4px}h1{font-size:clamp(28px,6vw,40px);letter-spacing:-1.4px;line-height:1.1;margin:10px 0}
+p,footer,small,dt{color:var(--muted)}p{margin:8px 0 18px}.tag{font:600 12px monospace;color:var(--mint);letter-spacing:1px}
+section{padding:24px 0 12px}.panel{background:#102630;border:1px solid var(--line);border-radius:18px;padding:20px}
+#state{color:var(--mint)}#rtt{font-size:48px;line-height:1.2;letter-spacing:-2px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
+dl div{border-top:1px solid var(--line);padding-top:10px}dt,small,footer{font-size:14px}
+dd{font-size:25px;margin:0}dd,b,td{font-variant-numeric:tabular-nums}
+progress{display:block;accent-color:var(--mint);width:100%;height:8px;margin-top:10px}
+.actions{margin-top:18px}button{font:inherit;font-weight:650;flex:1;min-height:48px;border:1px solid var(--mint);color:var(--mint);background:transparent;border-radius:10px}
+#start{background:var(--mint);color:#07141c}button:disabled{opacity:.42}button:enabled{cursor:pointer}
+:focus-visible{outline:3px solid #ffb85e;outline-offset:4px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+caption{text-align:left;font-weight:650;font-size:18px;padding:22px 0 8px}th,td{border-bottom:1px solid var(--line);padding:8px 0}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}
+footer{border:0;margin-top:16px}
+</style></head>
+<body><main>
+<header><strong class="brand"><i></i><i></i><i></i>PocketLTE</strong><a href="/source.zip" download>Get source</a></header>
+<section><span class="tag">LOCAL HTTP &nbsp; / &nbsp; LTE OFF</span>
+<h1>Round-trip test</h1>
+<p>Send 18 synthetic messages to this device. Your browser times each reply. Results stay in this page and disappear on reload.</p>
+<div class="panel">
+<div class="bar"><small>Median round trip</small><strong id="state" role="status">Ready</strong></div>
+<b id="rtt">—</b> ms
+<progress id="progress" max="18" value="0" aria-label="Completed exchanges"></progress>
+<dl>
+<div><dt>Requests attempted</dt><dd id="sent">0</dd></div>
+<div><dt>Matching replies</dt><dd id="replies">0</dd></div>
+<div><dt>Payload bytes¹</dt><dd id="bytes">0</dd></div>
+<div><dt>Missed 500 ms</dt><dd id="missed">0</dd></div>
+</dl></div>
+<div class="actions"><button id="start">Start test</button><button id="stop" disabled>Stop</button></div>
+<table><caption>Last five exchanges</caption><thead><tr><th>Trial</th><th>Result</th><th>Round trip</th></tr></thead>
+<tbody id="rows"><tr><td colspan="3">No messages yet</td></tr></tbody></table>
+</section>
+<small>¹ Counts 32 bytes per attempted request and 16 per matching reply. A late or missing reply does not establish radio loss. This measures the local application, not LTE signal strength.</small>
+<footer><span>Browser clock · No recording</span><span>AGPL-3.0-or-later</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let running=false, active=null;
+function render(rows) {
+  const times=rows.filter(r=>r.ms!==null).map(r=>r.ms).sort((a,b)=>a-b);
+  const n=times.length;
+  el('sent').textContent=rows.length;
+  el('replies').textContent=n;
+  el('bytes').textContent=rows.length*32+n*16;
+  el('missed').textContent=rows.filter(r=>r.status==='Late'||r.status==='Timeout').length;
+  el('rtt').textContent=n?((times[(n-1)>>1]+times[n>>1])/2).toFixed(1):'—';
+  el('progress').value=rows.filter(r=>r.status!=='Pending'&&r.status!=='Cancelled').length;
+  el('rows').replaceChildren();
+  for(const r of rows.slice(-5).reverse()) {
+    const tr=document.createElement('tr');
+    for(const value of [r.id,r.status,r.ms===null?'—':r.ms.toFixed(1)+' ms']) {
+      const td=document.createElement('td');td.textContent=value;tr.append(td);
+    }
+    el('rows').append(tr);
+  }
+}
+el('stop').onclick=()=>{running=false;active?.abort();el('state').textContent='Stopped';};
+el('start').onclick=async()=>{
+  if(el('start').disabled)return;
+  running=true;el('start').disabled=true;el('stop').disabled=false;
+  const rows=[];
+  try {
+    for(let id=1;id<=18&&running;id++) {
+      const row={id,status:'Pending',ms:null};
+      rows.push(row);render(rows);el('state').textContent='Testing '+id+'/18';
+      const marker='PLAB'+String(id).padStart(12,'0');
+      active=new AbortController();
+      const timeout=setTimeout(()=>active.abort(),1500);
+      const t=performance.now();
+      try {
+        const reply=await fetch('/echo',{method:'POST',body:marker+'0'.repeat(16),
+          headers:{'X-PocketLTE':'1'},cache:'no-store',credentials:'omit',redirect:'error',signal:active.signal});
+        const body=await reply.text();
+        if(!running)row.status='Cancelled';
+        else if(!reply.ok||body!==marker)row.status='Invalid';
+        else {row.ms=performance.now()-t;row.status=row.ms>500?'Late':'On time';}
+      } catch(e) {row.status=!running?'Cancelled':active.signal.aborted?'Timeout':'Error';}
+      finally {clearTimeout(timeout);active=null;}
+      render(rows);
+      if(running&&id<18)await new Promise(resolve=>setTimeout(resolve,350));
+    }
+    el('state').textContent=!running?'Stopped':rows.some(r=>r.status==='Error'||r.status==='Invalid')?'Check connection':'Complete';
+  } finally {running=false;el('start').disabled=false;el('stop').disabled=true;}
+};
+</script></body></html>

@@ -10,7 +10,7 @@ static bool emit(unsigned seq,const char *fields) {
         seq,seq*1000000,fields);
     return n>0 && size_t(n)<sizeof row && std::fwrite(row,1,n,stdout)==size_t(n);
 }
-int main() {
+int phone_stream() {
     pocket::Controller u;
     u.open(pocket::Page::Phone);
     u.key('\n');
