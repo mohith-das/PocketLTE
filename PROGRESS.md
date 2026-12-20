@@ -5,12 +5,12 @@
 | Order | Work item | State | Evidence needed |
 |---|---|---|---|
 | M0 | Pin upstream and build unmodified RX reference | In progress | SDK build, no-TX symbol check, size, separate detector run |
-| M1 | Board and UI | Open | Edge input, all ten scenes, 1× snapshots, real keyboard |
-| M2a | Schema and independent analysis | Open | Recover valid prefix and reproduce 18/16/832 offline |
-| M2b | Local phone host | Open | Consent, QR and manual join, stop, secret rotation |
-| M2c | SD recorder | Open | Durability, media faults, safe eject, replay parity |
-| M3 | RX adapter and A/B | Open | Continuity, gaps, two valid windows, real bench comparison |
-| M4 | Lab supervisor and paired study | Open | Fault model, independent reference and measured physical cutoff |
+| M1 | Board and UI | SIM running | Edge input, all ten scenes, 1× snapshots, real keyboard |
+| M2a | Schema and independent analysis | Host PASS | Original HTML export and macOS still untested |
+| M2b | Local phone host | SIM only | Consent, QR and manual join, stop, secret rotation |
+| M2c | SD recorder | Host prototype | Durability, media faults, safe eject, replay parity |
+| M3 | RX adapter and A/B | SIM only | Continuity, gaps, two valid windows, real bench comparison |
+| M4 | Lab supervisor and paired study | Model PASS | Independent reference and measured physical cutoff |
 | M5 | Packaging | Blocked | Source audit, hardware matrix, recovery, second device and authorization |
 | Later | External private LTE | Blocked | Approved compatible provider, owned phone and external infrastructure |
 
@@ -22,3 +22,12 @@ No physical board revision, phone, card, independent reference or qualified lab 
 * PASS in simulation. `make detector` reported 30/30 correct and 0/10 noise false positives in 3.622 CPU seconds on this host. Seed 7, host FFT replacement. No K132-Adv timing or reception evidence.
 * SDK and upstream commits are pinned. Physical check, board memory and cutoff measurements remain UNTESTED.
 * CI activation is blocked. GitHub refused workflow creation for the current app. The reviewable template is in docs/ci and local tests remain runnable.
+
+## Integrated development milestone · 2026-12-19
+
+* Merged [native Adv component](https://github.com/mohith-das/PocketLTE/commit/a41d84e9d1a0a23a77dd003667bbfcbf00da06ab) and [analysis](https://github.com/mohith-das/PocketLTE/commit/3842365bc26f532c3e3dda1bf7243ca95fd33f99). Local tests passed on the combined tree. The board suite passed undefined-behavior and bounds instrumentation. AddressSanitizer remains unverified.
+* [Firmware](firmware) and [view](ui) share navigation and timed state with host tests. [12 frames](docs/preview.png) at 240 × 135 show the SIM paths. All menu items, wait, cancel, hold, three-slot stale, guided −2 to +4 dB and replay passed host checks. Controller 1,864 host bytes, RGB565 strip 5,760 bytes. Exact parity with all ten HTML scenes is unverified. Settings, file replay, on-board self-test and usable SD recording remain open.
+* [Offline reader](host/analysis) passed 14 tests. C++ SIM produced all 20 phone stream records matching the JSON fixture. Four finalized host segments gave 18 requests, 16 replies, 832 bytes (18 × 32 + 16 × 16), median 17 ms, p95 24 ms. A deliberately torn second segment recovered 11 valid rows including start and stayed partial. Separate interrupted-card fixture has different boundaries. No live iPhone or physical write.
+* Host detector repeat gave 30/30 and 0/10 noise false positives in 3.440 CPU seconds. No RF evidence. [Supervisor](studies/supervisor.hpp) passed 32 simulated interlock combinations, timeout, explicit stop and no restart. Mock external requests handle cancellation, lost service and expiry. Neither model is bound to hardware.
+* ESP-IDF v6.1.1 with Xtensa GCC 15.2.0 accepted all five application and board translation units in syntax-only mode using the ESP32-S3 build configuration. Full link, size, upstream no-TX gate and device operation are separate checks. ROM debugging symbol setup warned about the absent ROM ELF directory.
+* Next experiment after linking is a permitted, radio-off K132-Adv display and input check. Verify board revision, corners, strip boundaries, all keys, held navigation and Del recovery before card work. [Release remains held](docs/release.md).

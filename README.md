@@ -23,3 +23,27 @@ make detector
 ```
 
 The host detector runs upstream PSS, SSS and synthetic burst code with a portable FFT. The [proposed CI job](docs/ci/checks.yml.example) builds the untouched scanner with its original link gate. Neither test uses an antenna.
+
+## Try the development interface
+
+Run `make test` with Python 3.13, C11 and C++17. The test drives the firmware controller with a synthetic clock, saves native frames to `build/*.ppm` and assembles [this preview](docs/preview.png) as `build/preview.png`. It also checks keyboard faults, simulated storage and the offline reader. No third-party Python packages are needed.
+
+![Twelve simulated screens including stale data, two positions, replies, replay and unavailable lab](docs/preview.png)
+
+* **Client → RX meter** shows synthetic readings only. Space freezes the view, L changes size, C opens A/B. Enter begins A, then begins B after the move. Each window excludes two settling seconds.
+* **Host → Local Wi-Fi** opens a simulation. Enter starts the fixture, then toggles the last five exchanges. No network starts and no phone connects.
+* **Studies** offers synthetic paired trials and a compiled-in replay of the SIM phone series. No external file can issue commands.
+* **Tools → Adv check** shows keyboard and IMU identification status from the board interface. Battery and motion stay unknown. The application keeps data in RAM. R and E report storage unavailable.
+
+Use W/S to move, Enter to select, H for help and Del to cancel. See [board integration](boards/cardputer_adv), [offline reproduction](host/analysis), [run format](protocol/v1.md) and [release gates](docs/release.md).
+
+### Compile without flashing
+
+Activate the pinned ESP-IDF environment for ESP32-S3, then run from this repository root.
+
+```sh
+idf.py -C firmware -DIDF_TARGET=esp32s3 build
+idf.py -C firmware size
+```
+
+This development target combines the native display, input task and SIM controller. It does not start Wi-Fi, mount storage or link the NoModem receiver. The separate unmodified scanner benchmark remains outside the PocketLTE application.

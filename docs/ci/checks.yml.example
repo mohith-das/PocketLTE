@@ -33,3 +33,15 @@ jobs:
           idf.py set-target esp32s3
           idf.py build
           idf.py size
+  adv-sim:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py -C firmware -DIDF_TARGET=esp32s3 build
+          idf.py -C firmware size

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the exact source commit used in your study and identify synthetic measurements."
+title: PocketLTE OS
+type: software
+authors:
+  - name: PocketLTE contributors
+repository-code: "https://github.com/mohith-das/PocketLTE"
+license: AGPL-3.0-or-later
