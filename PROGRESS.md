@@ -7,7 +7,7 @@
 | M0 | Pin upstream and build unmodified RX reference | Build PASS | [Reference evidence](#receive-only-reference-build) below. Physical reception remains under M3. |
 | M1 | Board and UI | SIM image built | Physical keys, panel, latency, full scene parity |
 | M2a | Schema and independent analysis | Host PASS | Original HTML export and macOS still untested |
-| M2b | Local HTTP test | Pi loopback PASS | Manual join, physical phone, QR, WebSocket, stop and secret rotation |
+| M2b | Local HTTP test | Pi loopback and Cardputer build PASS | Manual join, physical phone, QR, WebSocket, stop and secret rotation |
 | M2c | SD recorder | Host prototype | Durability, media faults, safe eject, replay parity |
 | M3 | RX adapter and A/B | SIM only | Continuity, gaps, two valid windows, real bench comparison |
 | M4 | Lab supervisor and paired study | Model PASS | Independent reference and measured physical cutoff |
@@ -88,4 +88,24 @@ The [second target](platforms/rpi) is a native Linux application. On the Raspber
 * PASS on loopback. Node executed the actual page script with simulated DOM elements against a temporary HTTP listener on 127.0.0.1. The browser-side logic received 18/18 matching replies, 18 × (32 + 16) = 864 application bytes. Stop cancelled the next run. The local source ZIP matched the page. This is a different test from the deliberately lossy 18/16/832 SIM fixture.
 * UNTESTED on another phone, Wi-Fi LAN, Ethernet LAN and a physical Cardputer. No network switch, flashing, live LTE, USB relay or public release. [Design, user steps and hardware acceptance](docs/decisions/004-web.md).
 
-The initial Web UI cross-build linked at 1,043,616 bytes, leaving just 4,960 bytes in the original 1 MiB app slot. The next build uses the SDK's larger single-app layout. The browser preview could not connect through its proxy to the Pi's loopback address. Browser rendering and physical phone tests remain open. The test listener was closed and no LAN port was opened.
+The initial Web UI cross-build linked at 1,043,616 bytes, leaving just 4,960 bytes in the original 1 MiB app slot. The browser preview could not connect through its proxy to the Pi's loopback address. Browser rendering and physical phone tests remain open. The test listener was closed and no LAN port was opened.
+
+### Cardputer Web UI and Pi rebuild from embedded source · 2026-12-20
+
+**PASS for the build and local tests.** The K132-Adv app reports version [`b7d13b0`](https://github.com/mohith-das/PocketLTE/tree/b7d13b0ef36f3f32f126ee64a0377b42d6dbb6d5) and ESP-IDF v6.1.1. It uses 1,044,128 of 1,536,000 bytes in the 1,500 KiB factory slot at 0x10000. That leaves **491,872 bytes (32.02%)** for application growth. This measures flash space only. Runtime memory is unmeasured.
+
+The first large-slot run terminated at 124/905. Missing ROM symbols affected GDB setup. The foreground incremental build regenerated the source ZIP, completed 780/780 steps and exited 0. The [image checker](scripts/check_image.py) verified the pinned SDK, ESP32-S3 target, 8 MB layout, partition table and image digests. Esptool verified the checksum and validation hash. The app descriptor's ELF digest matched the local ELF.
+
+| Verified output | Bytes | SHA-256 |
+|---|---:|---|
+| bootloader.bin | 20,656 | `51c9b85649720015fb01b14739a25712594b16f2338e423a25e5c89b4b0bb715` |
+| partition-table.bin | 3,072 | `5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a` |
+| pocketlte-cardputer-adv.bin | 1,044,128 | `b3901637f44df398231b8ab7595b368e06375d91e7ed699951b5bb5bae360a30` |
+| web/index.html | 6,440 | `a5717bd25bb0fe5ece96852c7e566db3adc1b70f6552e257bc20508828c4cbb6` |
+| esp-idf/main/source.zip | 125,967 | `7d58ead4a7063e4e76bd866d674b6a73fed148c401e29659386c77375252d534` |
+
+The page and ZIP each occurred exactly once, byte for byte, at file offsets 0x322cc and 0x136b8 in the application binary. The embedded ZIP passed CRC checks, matched a fresh [source export](web/source.py) and contained all 76 [listed files](web/sources.txt) in order, each identical to its Git blob at the linked revision. This report changes a packaged file, so future builds will have different hashes.
+
+Extracting the ZIP directly from the app into a clean temporary directory on the Pi and running `make -j2 pi-test` passed UI navigation, all six Pi tests and all three web tests. The page script received 18/18 matching loopback replies (864 payload bytes) and Stop cancelled the next run. Wi-Fi stayed up as the default route. No LAN exposure, hotspot, flashing, physical RF experiment or release.
+
+**Open hardware checks.** The web image has no LTE driver. The receive-only reference is separate. After hardware authorization, verify display and keys with the radio off first. A separate [phone test](docs/decisions/004-web.md) must establish join, page rendering, source download, password rotation and shutdown on Del, disconnect and expiry. Pi LAN access over Wi-Fi and Ethernet is unverified.
