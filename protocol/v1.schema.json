@@ -1,0 +1,1709 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+        },
+        "source": {
+          "enum": [
+            "sim",
+            "wifi",
+            "rx",
+            "lab"
+          ]
+        },
+        "transport": {
+          "enum": [
+            "none",
+            "wifi",
+            "lte"
+          ]
+        },
+        "observer": {
+          "enum": [
+            "cardputer",
+            "lab_server",
+            "unknown"
+          ]
+        },
+        "board": {
+          "const": "K132-Adv"
+        },
+        "board_alias": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^B[0-9]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firmware_tag": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^v?[0-9]+[.][0-9]+[.][0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firmware_commit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idf": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^v?[0-9]+[.][0-9]+[.][0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upstream": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "config_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protocol": {
+          "const": 1
+        },
+        "fixture_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^v?[0-9]+[.][0-9]+[.][0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_order": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock": {
+          "enum": [
+            "monotonic",
+            "synthetic",
+            "unknown"
+          ]
+        },
+        "uncertainty_us": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration": {
+          "enum": [
+            "verified",
+            "unverified",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "run_id",
+        "source",
+        "transport",
+        "observer",
+        "board",
+        "board_alias",
+        "firmware_tag",
+        "firmware_commit",
+        "idf",
+        "upstream",
+        "config_sha256",
+        "protocol",
+        "fixture_version",
+        "seed",
+        "run_order",
+        "clock",
+        "uncertainty_us",
+        "calibration"
+      ],
+      "additionalProperties": false
+    },
+    "end": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+        },
+        "disposition": {
+          "enum": [
+            "complete",
+            "stopped"
+          ]
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "losses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "reason": {
+          "enum": [
+            "complete",
+            "deadline",
+            "duplicate",
+            "pending",
+            "cancelled",
+            "disconnect",
+            "missing",
+            "expired",
+            "reference_loss",
+            "unknown",
+            "clipped",
+            "storage",
+            "reset",
+            "interlock",
+            "queue",
+            "overflow",
+            "changed",
+            "outage",
+            "insufficient",
+            "moving",
+            "timeout",
+            "user",
+            "fault",
+            "shutdown",
+            "imported",
+            "supervision",
+            "power",
+            "watchdog",
+            "brownout",
+            "rejected",
+            "late"
+          ]
+        },
+        "meta_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^E[0-9]{7}[.]NDJ$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 18446744073709551615
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "name",
+              "bytes",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "run_id",
+        "disposition",
+        "last_seq",
+        "samples",
+        "losses",
+        "reason",
+        "meta_sha256",
+        "segments"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "scheduled": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "tick_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "complete",
+                    "deadline",
+                    "duplicate",
+                    "pending",
+                    "cancelled",
+                    "disconnect",
+                    "missing",
+                    "expired",
+                    "reference_loss",
+                    "unknown",
+                    "clipped",
+                    "storage",
+                    "reset",
+                    "interlock",
+                    "queue",
+                    "overflow",
+                    "changed",
+                    "outage",
+                    "insufficient",
+                    "moving",
+                    "timeout",
+                    "user",
+                    "fault",
+                    "shutdown",
+                    "imported",
+                    "supervision",
+                    "power",
+                    "watchdog",
+                    "brownout",
+                    "rejected",
+                    "late"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "start"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "enum": [
+                "complete",
+                "deadline",
+                "duplicate",
+                "pending",
+                "cancelled",
+                "disconnect",
+                "missing",
+                "expired",
+                "reference_loss",
+                "unknown",
+                "clipped",
+                "storage",
+                "reset",
+                "interlock",
+                "queue",
+                "overflow",
+                "changed",
+                "outage",
+                "insufficient",
+                "moving",
+                "timeout",
+                "user",
+                "fault",
+                "shutdown",
+                "imported",
+                "supervision",
+                "power",
+                "watchdog",
+                "brownout",
+                "rejected",
+                "late"
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "stop"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "stopped",
+                "fault"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "window": {
+              "enum": [
+                "A",
+                "B",
+                "move",
+                "settle_a",
+                "settle_b",
+                "none"
+              ]
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "complete",
+                    "deadline",
+                    "duplicate",
+                    "pending",
+                    "cancelled",
+                    "disconnect",
+                    "missing",
+                    "expired",
+                    "reference_loss",
+                    "unknown",
+                    "clipped",
+                    "storage",
+                    "reset",
+                    "interlock",
+                    "queue",
+                    "overflow",
+                    "changed",
+                    "outage",
+                    "insufficient",
+                    "moving",
+                    "timeout",
+                    "user",
+                    "fault",
+                    "shutdown",
+                    "imported",
+                    "supervision",
+                    "power",
+                    "watchdog",
+                    "brownout",
+                    "rejected",
+                    "late"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "sample"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "missing"
+              ]
+            },
+            "snr_db": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "slot": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "relative_db": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "age_s": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "continuity": {
+              "enum": [
+                "same",
+                "changed",
+                "unknown"
+              ]
+            },
+            "motion": {
+              "enum": [
+                "still",
+                "moving",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "snr_db",
+            "valid",
+            "reason",
+            "slot",
+            "relative_db",
+            "age_s",
+            "continuity",
+            "motion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "duplicates": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "complete",
+                    "deadline",
+                    "duplicate",
+                    "pending",
+                    "cancelled",
+                    "disconnect",
+                    "missing",
+                    "expired",
+                    "reference_loss",
+                    "unknown",
+                    "clipped",
+                    "storage",
+                    "reset",
+                    "interlock",
+                    "queue",
+                    "overflow",
+                    "changed",
+                    "outage",
+                    "insufficient",
+                    "moving",
+                    "timeout",
+                    "user",
+                    "fault",
+                    "shutdown",
+                    "imported",
+                    "supervision",
+                    "power",
+                    "watchdog",
+                    "brownout",
+                    "rejected",
+                    "late"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "app_test"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "timeout",
+                "late",
+                "pending",
+                "miss"
+              ]
+            },
+            "trial_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "tx_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "rx_bytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "rtt_ms": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deadline_ms": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "trial_id",
+            "tx_bytes",
+            "rx_bytes",
+            "rtt_ms",
+            "deadline_ms",
+            "valid",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "duplicates": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "complete",
+                    "deadline",
+                    "duplicate",
+                    "pending",
+                    "cancelled",
+                    "disconnect",
+                    "missing",
+                    "expired",
+                    "reference_loss",
+                    "unknown",
+                    "clipped",
+                    "storage",
+                    "reset",
+                    "interlock",
+                    "queue",
+                    "overflow",
+                    "changed",
+                    "outage",
+                    "insufficient",
+                    "moving",
+                    "timeout",
+                    "user",
+                    "fault",
+                    "shutdown",
+                    "imported",
+                    "supervision",
+                    "power",
+                    "watchdog",
+                    "brownout",
+                    "rejected",
+                    "late"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "trial"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "miss",
+                "unknown",
+                "expired"
+              ]
+            },
+            "trial_id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            },
+            "direction": {
+              "enum": [
+                "pair",
+                "tx",
+                "rx"
+              ]
+            },
+            "accepted": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reference": {
+              "enum": [
+                "observed",
+                "unobserved",
+                "unknown"
+              ]
+            },
+            "rx": {
+              "enum": [
+                "ok",
+                "miss",
+                "unknown"
+              ]
+            },
+            "deadline_ms": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "trial_id",
+            "direction",
+            "accepted",
+            "reference",
+            "rx",
+            "deadline_ms",
+            "valid",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "voltage_v": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "jitter_us": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1000000000000.0,
+                  "maximum": 1000000000000.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sync_us": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "display_us": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "heap_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "min_heap_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "largest_block_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stack_min_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sd_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "queue_depth": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "queue_peak": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "drops": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unsynced_us": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blocked_us": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "complete",
+                    "deadline",
+                    "duplicate",
+                    "pending",
+                    "cancelled",
+                    "disconnect",
+                    "missing",
+                    "expired",
+                    "reference_loss",
+                    "unknown",
+                    "clipped",
+                    "storage",
+                    "reset",
+                    "interlock",
+                    "queue",
+                    "overflow",
+                    "changed",
+                    "outage",
+                    "insufficient",
+                    "moving",
+                    "timeout",
+                    "user",
+                    "fault",
+                    "shutdown",
+                    "imported",
+                    "supervision",
+                    "power",
+                    "watchdog",
+                    "brownout",
+                    "rejected",
+                    "late"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "health"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "degraded"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "complete",
+                    "deadline",
+                    "duplicate",
+                    "pending",
+                    "cancelled",
+                    "disconnect",
+                    "missing",
+                    "expired",
+                    "reference_loss",
+                    "unknown",
+                    "clipped",
+                    "storage",
+                    "reset",
+                    "interlock",
+                    "queue",
+                    "overflow",
+                    "changed",
+                    "outage",
+                    "insufficient",
+                    "moving",
+                    "timeout",
+                    "user",
+                    "fault",
+                    "shutdown",
+                    "imported",
+                    "supervision",
+                    "power",
+                    "watchdog",
+                    "brownout",
+                    "rejected",
+                    "late"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "transition"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            },
+            "state": {
+              "enum": [
+                "off",
+                "check",
+                "ready",
+                "active",
+                "stopped",
+                "fault",
+                "window_b"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "enum": [
+                "complete",
+                "deadline",
+                "duplicate",
+                "pending",
+                "cancelled",
+                "disconnect",
+                "missing",
+                "expired",
+                "reference_loss",
+                "unknown",
+                "clipped",
+                "storage",
+                "reset",
+                "interlock",
+                "queue",
+                "overflow",
+                "changed",
+                "outage",
+                "insufficient",
+                "moving",
+                "timeout",
+                "user",
+                "fault",
+                "shutdown",
+                "imported",
+                "supervision",
+                "power",
+                "watchdog",
+                "brownout",
+                "rejected",
+                "late"
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "fault"
+            },
+            "status": {
+              "enum": [
+                "fault"
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "enum": [
+                "complete",
+                "deadline",
+                "duplicate",
+                "pending",
+                "cancelled",
+                "disconnect",
+                "missing",
+                "expired",
+                "reference_loss",
+                "unknown",
+                "clipped",
+                "storage",
+                "reset",
+                "interlock",
+                "queue",
+                "overflow",
+                "changed",
+                "outage",
+                "insufficient",
+                "moving",
+                "timeout",
+                "user",
+                "fault",
+                "shutdown",
+                "imported",
+                "supervision",
+                "power",
+                "watchdog",
+                "brownout",
+                "rejected",
+                "late"
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "schema": {
+              "const": 1
+            },
+            "run_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+            },
+            "source": {
+              "enum": [
+                "sim",
+                "wifi",
+                "rx",
+                "lab"
+              ]
+            },
+            "transport": {
+              "enum": [
+                "none",
+                "wifi",
+                "lte"
+              ]
+            },
+            "observer": {
+              "enum": [
+                "cardputer",
+                "lab_server",
+                "unknown"
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "t_us": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18446744073709551615
+            },
+            "kind": {
+              "const": "loss"
+            },
+            "status": {
+              "enum": [
+                "lost"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 18446744073709551615
+            }
+          },
+          "required": [
+            "schema",
+            "run_id",
+            "source",
+            "transport",
+            "observer",
+            "seq",
+            "t_us",
+            "kind",
+            "status",
+            "count",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/meta"
+    },
+    {
+      "$ref": "#/$defs/end"
+    },
+    {
+      "$ref": "#/$defs/event"
+    }
+  ],
+  "x-units": {
+    "t_us": "us",
+    "uncertainty_us": "us",
+    "tx_bytes": "byte",
+    "rx_bytes": "byte",
+    "bytes": "byte",
+    "rtt_ms": "ms",
+    "deadline_ms": "ms",
+    "snr_db": "dB",
+    "relative_db": "dB",
+    "age_s": "s",
+    "voltage_v": "V",
+    "jitter_us": "us",
+    "sync_us": "us",
+    "display_us": "us",
+    "heap_bytes": "byte",
+    "min_heap_bytes": "byte",
+    "largest_block_bytes": "byte",
+    "stack_min_bytes": "byte",
+    "sd_bytes": "byte",
+    "queue_depth": "count",
+    "queue_peak": "count",
+    "drops": "count",
+    "count": "count",
+    "tick_ms": "ms",
+    "scheduled": "count",
+    "duplicates": "count",
+    "slot": "count",
+    "unsynced_us": "us",
+    "blocked_us": "us",
+    "samples": "count",
+    "losses": "count"
+  }
+}

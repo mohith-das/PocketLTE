@@ -1,0 +1,3 @@
+{"count":2,"kind":"loss","observer":"cardputer","reason":"queue","run_id":"sim-card","schema":1,"seq":5,"source":"sim","status":"lost","t_us":3000000,"transport":"none"}
+{"kind":"fault","observer":"cardputer","reason":"storage","run_id":"sim-card","schema":1,"seq":6,"source":"sim","status":"fault","t_us":4000000,"transport":"none"}
+{"kind":"stop","observer":"cardputer","reason":"storage","run_id":"sim-card","schema":1,"seq":7,"source":"sim","status":"fault","t_us":5000000,"transport":"none"}

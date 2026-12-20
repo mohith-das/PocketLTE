@@ -1,0 +1,3 @@
+{"kind":"start","observer":"cardputer","run_id":"sim-card","schema":1,"seq":0,"source":"sim","status":"ok","t_us":0,"transport":"none"}
+{"heap_bytes":40000,"jitter_us":-8,"kind":"health","observer":"cardputer","queue_peak":2,"run_id":"sim-card","schema":1,"seq":1,"source":"sim","status":"ok","sync_us":4000,"t_us":1000000,"transport":"none","voltage_v":null}
+{"kind":"transition","observer":"cardputer","run_id":"sim-card","schema":1,"seq":2,"source":"sim","state":"stopped","status":"ok","t_us":2000000,"transport":"none"}
