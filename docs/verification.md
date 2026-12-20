@@ -2,10 +2,12 @@
 
 Use PASS for a met criterion, FAIL for a contradiction, UNTESTED for no run and INCONCLUSIVE for insufficient observations. Record firmware commit, exact SKU and revision, tester alias, fixture, power, duration, expected and actual results, and a sanitized evidence link. Keep software fixtures and bench observations in separate folders.
 
-| Scope | Exit test | Initial status |
+| Scope | Exit test | Status |
 |---|---|---|
 | Host | Negative, missing, stale, held and clipped samples. Settling, 12/15 threshold and continuity. Independent reference counts. Duplicate, late and dropped replies. | Host suite PASS, see [scope](../PROGRESS.md) |
-| Unmodified upstream | Pinned scanner builds with no_tx.cmake, report ELF size. Synthetic detector and physical reception get separate rows. | UNTESTED |
+| Unmodified upstream | ESP32-S3 link, ELF size, explicit no_tx.cmake and rejected marker. | [Build PASS](../PROGRESS.md#receive-only-reference-build) |
+| Synthetic detector | Seed 7 host fixture, 30/30 correct and 0/10 noise false positives. | [SIM PASS](../PROGRESS.md) |
+| Physical reception | Compare a permitted passive bench observation with an independent reference on the exact Adv revision. | UNTESTED |
 | K132-Adv UI | 56 keys, FIFO overflow, stuck interrupt, timeout, G0 recovery, native display contrast, p95 key latency below 150 ms. Test sensor on/off. | UNTESTED |
 | K132-Adv storage | FAT32 absent, full, removed, read-only, delay, short write, power loss, fresh card, verified unmount. No automatic format or overwrite. | UNTESTED |
 | K132-Adv phone | Record model and iOS. QR and manual join, no cellular, source retrieval, one participant, deadlines, disconnect and credential rotation. | UNTESTED |

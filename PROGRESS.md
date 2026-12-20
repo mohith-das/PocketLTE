@@ -4,7 +4,7 @@
 
 | Order | Work item | State | Evidence needed |
 |---|---|---|---|
-| M0 | Pin upstream and build unmodified RX reference | In progress | SDK build, no-TX symbol check, size, separate detector run |
+| M0 | Pin upstream and build unmodified RX reference | Build PASS | [Reference evidence](#receive-only-reference-build) below. Physical reception remains under M3. |
 | M1 | Board and UI | SIM image built | Physical keys, panel, latency, full scene parity |
 | M2a | Schema and independent analysis | Host PASS | Original HTML export and macOS still untested |
 | M2b | Local phone host | SIM only | Consent, QR and manual join, stop, secret rotation |
@@ -34,7 +34,7 @@ No physical board revision, phone, card, independent reference or qualified lab 
 
 ## ESP32-S3 development build · 2026-12-20
 
-The two earlier builds ended before linking. The resumed PocketLTE build passed for [6cf4bb4](https://github.com/mohith-das/PocketLTE/tree/6cf4bb4290da641c63311d57255da5ce4d39a987), with ESP-IDF v6.1.1 and an 8 MB K132-Adv target. This is a local SIM build, with no live Wi-Fi, SD recorder or LTE path. The separate unmodified reference still needs its own build and no-TX evidence.
+The two earlier builds ended before linking. The resumed PocketLTE build passed for [6cf4bb4](https://github.com/mohith-das/PocketLTE/tree/6cf4bb4290da641c63311d57255da5ce4d39a987), with ESP-IDF v6.1.1 and an 8 MB K132-Adv target. This is a local SIM build, with no live Wi-Fi, SD recorder or LTE path. The separate reference build is documented below.
 
 | Local output | Offset | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -53,3 +53,29 @@ python -m esp_idf_size firmware/build/pocketlte-cardputer-adv.map
 ```
 
 Fresh host run passed `make test`, native preview comparison and `make detector` (30/30 SIM, 0/10 noise, 3.256 CPU seconds). No hardware attached, no flash or release. Physical acceptance remains open.
+
+## Receive-only reference build
+
+2026-12-20 · **M0 PASS** for the separate [NoModem cell_scan project](https://github.com/jonathanmuller/NoModem/tree/c47d28d62d4e1b0a96826e987c8fd857d81acecb/apps/cell_scan). The earlier run was interrupted at 379/748. The incremental foreground build completed the remaining 369 steps with exit code 0. The upstream checkout was clean before and after. [Pinned ESP-IDF v6.1.1](dependencies.lock.json), Xtensa GCC 15.2.0, ESP32-S3, Linux ARM64. ROM debugger symbol setup warned that ESP_ROM_ELF_DIR was unset. Debugger support remains untested.
+
+The original [post-link check](https://github.com/jonathanmuller/NoModem/blob/c47d28d62d4e1b0a96826e987c8fd857d81acecb/apps/cell_scan/no_tx.cmake) also passed when run explicitly on the ELF. It rejected a separate inert object containing the prohibited marker name `esp_sdr_tx_test_marker`. This checks for the named SDR transmit and DAC symbols only. Physical RF output and reception remain UNTESTED. PocketLTE OS still uses simulated readings.
+
+| Reference artifact | File bytes | SHA-256 for this build |
+|---|---:|---|
+| cell_scan.bin | 327,088 | `2b9116e69deb33d5d0f6f4bfc89ed55fa5af444612e9306d9141021645f6c2a6` |
+| cell_scan.elf | 5,379,356 | `0280d2fb85047291a12848a7075d794f728a391b37933bb4312d15ac3488f1e1` |
+
+The [upstream 4 MB layout](https://github.com/jonathanmuller/NoModem/blob/c47d28d62d4e1b0a96826e987c8fd857d81acecb/apps/cell_scan/partitions.csv) differs from the 8 MB PocketLTE target. The reference app uses 327,088 / 4,128,768 bytes (7.92%) of its factory partition. ESP-IDF reports 94,166 bytes of linked data/instruction RAM. Runtime heap and timing remain unknown. Esptool verified the checksum and validation hash and reported the matching ELF digest.
+
+From PocketLTE with the pinned SDK activated and clean NoModem checkout alongside it, configure once if needed and run the [verification script](scripts/check_reference.sh). It compiles the inert marker in a temporary directory and never opens a device.
+
+```sh
+ref=../pocketlte-upstream/apps/cell_scan
+idf.py -C "$ref" -DIDF_TARGET=esp32s3 reconfigure
+ninja -C "$ref/build" -j4
+scripts/check_reference.sh
+python -m esp_idf_size "$ref/build/cell_scan.map"
+python -m esptool --chip esp32s3 image-info "$ref/build/cell_scan.bin"
+```
+
+Next software experiment for M3 builds a typed, identifier-free adapter with synthetic inputs. Compare the meter and offline summaries for a known negative reading, three missing seconds and a continuity change. Pass if both show a gap, the meter clears on the third miss, and neither reports an A/B difference after a source change. No flashing, RF operation or release took place.
