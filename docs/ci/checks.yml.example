@@ -45,3 +45,4 @@ jobs:
           . "$IDF_PATH/export.sh"
           idf.py -C firmware -DIDF_TARGET=esp32s3 build
           idf.py -C firmware size
+          python scripts/check_image.py

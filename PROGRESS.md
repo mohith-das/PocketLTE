@@ -1,11 +1,11 @@
 # PocketLTE OS progress
 
-2026-12-19 · K132-Adv only · development · public release held
+2026-12-20 · K132-Adv only · development · public release held
 
 | Order | Work item | State | Evidence needed |
 |---|---|---|---|
 | M0 | Pin upstream and build unmodified RX reference | In progress | SDK build, no-TX symbol check, size, separate detector run |
-| M1 | Board and UI | SIM running | Edge input, all ten scenes, 1× snapshots, real keyboard |
+| M1 | Board and UI | SIM image built | Physical keys, panel, latency, full scene parity |
 | M2a | Schema and independent analysis | Host PASS | Original HTML export and macOS still untested |
 | M2b | Local phone host | SIM only | Consent, QR and manual join, stop, secret rotation |
 | M2c | SD recorder | Host prototype | Durability, media faults, safe eject, replay parity |
@@ -31,3 +31,25 @@ No physical board revision, phone, card, independent reference or qualified lab 
 * Host detector repeat gave 30/30 and 0/10 noise false positives in 3.440 CPU seconds. No RF evidence. [Supervisor](studies/supervisor.hpp) passed 32 simulated interlock combinations, timeout, explicit stop and no restart. Mock external requests handle cancellation, lost service and expiry. Neither model is bound to hardware.
 * ESP-IDF v6.1.1 with Xtensa GCC 15.2.0 accepted all five application and board translation units in syntax-only mode using the ESP32-S3 build configuration. Full link, size, upstream no-TX gate and device operation are separate checks. ROM debugging symbol setup warned about the absent ROM ELF directory.
 * Next experiment after linking is a permitted, radio-off K132-Adv display and input check. Verify board revision, corners, strip boundaries, all keys, held navigation and Del recovery before card work. [Release remains held](docs/release.md).
+
+## ESP32-S3 development build · 2026-12-20
+
+The two earlier builds ended before linking. The resumed PocketLTE build passed for [6cf4bb4](https://github.com/mohith-das/PocketLTE/tree/6cf4bb4290da641c63311d57255da5ce4d39a987), with ESP-IDF v6.1.1 and an 8 MB K132-Adv target. This is a local SIM build, with no live Wi-Fi, SD recorder or LTE path. The separate unmodified reference still needs its own build and no-TX evidence.
+
+| Local output | Offset | Bytes | SHA-256 |
+|---|---|---:|---|
+| bootloader.bin | 0x0 | 20,656 | `6a4fb742627f4344be271a2ae803d27fe55a415cd4fbecad3801e409f36b9261` |
+| partition-table.bin | 0x8000 | 3,072 | `7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820` |
+| pocketlte-cardputer-adv.bin | 0x10000 | 259,248 | `93007bcc0ade3c99de39ab2079e29c2bfc2b303f601e98947c3d12eb78c28e01` |
+
+The app uses 259,248 / 1,048,576 bytes (24.72%) of the factory slot. The linker map reports 70,787 bytes of combined data/instruction RAM in use. Runtime heap, stack margins, latency and RF behavior remain unmeasured. The SDK reported a valid app checksum and validation hash. The [image check](scripts/check_image.py) passed for both image headers, appended digests, partition table and offsets. These are build-specific hashes. Build timestamps can change them.
+
+With the pinned SDK active, run the [build commands](README.md#compile-without-flashing), then:
+
+```sh
+python scripts/check_image.py
+python -m esptool --chip esp32s3 image-info firmware/build/pocketlte-cardputer-adv.bin
+python -m esp_idf_size firmware/build/pocketlte-cardputer-adv.map
+```
+
+Fresh host run passed `make test`, native preview comparison and `make detector` (30/30 SIM, 0/10 noise, 3.256 CPU seconds). No hardware attached, no flash or release. Physical acceptance remains open.
