@@ -1,0 +1,35 @@
+name: PocketLTE checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: make test
+      - uses: actions/checkout@v4
+        with:
+          repository: jonathanmuller/NoModem
+          ref: c47d28d62d4e1b0a96826e987c8fd857d81acecb
+          path: build/reference
+          persist-credentials: false
+      - run: NOMODEM=build/reference make detector
+  reference-rx-only:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jonathanmuller/NoModem
+          ref: c47d28d62d4e1b0a96826e987c8fd857d81acecb
+          persist-credentials: false
+      - shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          cd apps/cell_scan
+          idf.py set-target esp32s3
+          idf.py build
+          idf.py size

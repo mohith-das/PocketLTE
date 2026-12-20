@@ -15,3 +15,10 @@
 | Later | External private LTE | Blocked | Approved compatible provider, owned phone and external infrastructure |
 
 No physical board revision, phone, card, independent reference or qualified lab has been verified. No hardware PASS. See [test criteria](docs/verification.md).
+
+## Host evidence · 2026-12-19
+
+* PASS on Linux ARM64, GCC 14.2.0, Python 3.13.5. `make test` covered meter wrap, null and negative values, stale display, continuity loss, motion warning, A/B limits and the 18/20 paired fixture. Host object sizes were 504 bytes for Meter, 760 for Comparison and 60 for Pairs.
+* PASS in simulation. `make detector` reported 30/30 correct and 0/10 noise false positives in 3.622 CPU seconds on this host. Seed 7, host FFT replacement. No K132-Adv timing or reception evidence.
+* SDK and upstream commits are pinned. Physical check, board memory and cutoff measurements remain UNTESTED.
+* CI activation is blocked. GitHub refused workflow creation for the current app. The reviewable template is in docs/ci and local tests remain runnable.
